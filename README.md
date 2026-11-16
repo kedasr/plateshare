@@ -3,7 +3,7 @@
 A shared household meal planner: plan meals together, flag dietary conflicts,
 and generate one combined shopping list.
 
-**Live site:** _add your Render URL here_
+**Live site:** https://plateshare1.onrender.com/
 
 ## Local setup
 1. `python -m venv .venv` then activate it
