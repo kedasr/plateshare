@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Join household - PlateShare{% endblock %}
+{% block content %}
+  <h1>Join a household</h1>
+  <form method="post" class="card">
+    <label for="invite_code">Invite code</label>
+    <input id="invite_code" name="invite_code" type="text" maxlength="12" autocomplete="off" required>
+    <button type="submit" class="button">Join household</button>
+  </form>
+  <p>Starting fresh? <a href="{{ url_for('households.create') }}">Create a household</a></p>
+{% endblock %}

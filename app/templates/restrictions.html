@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My dietary needs - PlateShare{% endblock %}
+{% block content %}
+  <h1>My dietary needs</h1>
+  <p>Pick everything that applies. Your household will see these when planning meals.</p>
+  <form method="post" class="card">
+    {% for option in options %}
+      <label class="checkbox-row">
+        <input type="checkbox" name="restrictions" value="{{ option.id }}" {% if option.id in my_ids %}checked{% endif %}>
+        {{ option.name }}
+      </label>
+    {% else %}
+      <p class="muted">No options are available yet.</p>
+    {% endfor %}
+    <button type="submit" class="button">Save</button>
+  </form>
+{% endblock %}

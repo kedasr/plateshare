@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Household - PlateShare{% endblock %}
+{% block content %}
+  {% if household %}
+    <h1>{{ household.name }}</h1>
+
+    <div class="card">
+      <span class="muted">Invite code</span>
+      <span class="code">{{ household.invite_code }}</span>
+      <span class="muted">Share this with roommates so they can join.</span>
+    </div>
+
+    <h2>Members</h2>
+    <ul class="members">
+      {% for member in household.users %}
+        <li>
+          <strong>{{ member.name }}</strong>
+          {% if member.restrictions %}
+            <span class="tags">
+              {% for r in member.restrictions|sort(attribute='name') %}
+                <span class="tag">{{ r.name }}</span>
+              {% endfor %}
+            </span>
+          {% else %}
+            <span class="muted">No restrictions listed</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <form method="post" action="{{ url_for('households.leave') }}">
+      <button type="submit" class="button secondary">Leave household</button>
+    </form>
+  {% else %}
+    <h1>Your household</h1>
+    <p>You are not in a household yet. Create one, or join your roommates with an invite code.</p>
+    <p>
+      <a class="button" href="{{ url_for('households.create') }}">Create a household</a>
+      <a class="button secondary" href="{{ url_for('households.join') }}">Join with a code</a>
+    </p>
+  {% endif %}
+{% endblock %}

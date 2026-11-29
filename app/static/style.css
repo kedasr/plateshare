@@ -10,13 +10,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   background: #0f6e56;
   color: #fff;
 }
 .site-header a, .link-button { color: #fff; text-decoration: none; }
 .brand { font-weight: 700; font-size: 1.2rem; }
-.site-header nav { display: flex; gap: 1rem; align-items: center; }
+.site-header nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .inline { display: inline; margin: 0; }
 .link-button {
   background: none; border: none; padding: 0; font: inherit; cursor: pointer;
@@ -26,9 +28,10 @@ body {
 .card {
   display: flex; flex-direction: column; gap: 0.5rem;
   background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 1.25rem;
+  margin-bottom: 1rem;
 }
 label { font-weight: 600; font-size: 0.9rem; }
-input {
+input[type="text"], input[type="email"], input[type="password"] {
   padding: 0.6rem; border: 1px solid #bbb; border-radius: 6px; font: inherit;
 }
 .button {
@@ -37,6 +40,28 @@ input {
   font: inherit; text-decoration: none; cursor: pointer; text-align: center;
 }
 .button:hover { background: #0a5543; }
+.button.secondary { background: #fff; color: #0f6e56; border: 1px solid #0f6e56; }
+.button.secondary:hover { background: #e1f5ee; }
 .flash { padding: 0.6rem 0.9rem; border-radius: 6px; margin-bottom: 1rem; }
 .flash.error { background: #fdecea; color: #8a1f17; }
 .flash.success { background: #e1f5ee; color: #0a5543; }
+.muted { color: #666; font-size: 0.9rem; }
+.code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.6rem; letter-spacing: 0.15em; font-weight: 700;
+}
+.members { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.members li {
+  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  padding: 0.7rem 0.9rem; margin-bottom: 0.5rem;
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.tag {
+  background: #e1f5ee; color: #0a5543; border-radius: 999px;
+  padding: 0.1rem 0.6rem; font-size: 0.85rem;
+}
+.checkbox-row {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-weight: 400; font-size: 1rem; padding: 0.25rem 0;
+}

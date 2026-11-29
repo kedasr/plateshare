@@ -2,7 +2,17 @@
 {% block content %}
   {% if current_user.is_authenticated %}
     <h1>Hi, {{ current_user.name }}</h1>
-    <p>You're signed in. Household setup is coming next.</p>
+    {% if current_user.household %}
+      <p>Your household: <strong>{{ current_user.household.name }}</strong></p>
+      <p><a class="button" href="{{ url_for('households.show') }}">View household</a></p>
+    {% else %}
+      <p>You are not in a household yet.</p>
+      <p>
+        <a class="button" href="{{ url_for('households.create') }}">Create a household</a>
+        <a class="button secondary" href="{{ url_for('households.join') }}">Join with a code</a>
+      </p>
+    {% endif %}
+    <p><a href="{{ url_for('profile.restrictions') }}">Set your dietary needs</a></p>
   {% else %}
     <h1>Plan meals together</h1>
     <p>PlateShare helps roommates and families plan meals around everyone's dietary needs and shop from one combined list.</p>
