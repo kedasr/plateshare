@@ -13,3 +13,5 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
     SQLALCHEMY_DATABASE_URI = _database_url()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    # Fill the lookup tables (dietary restrictions, flagged ingredients) at startup
+    AUTO_SEED = True
