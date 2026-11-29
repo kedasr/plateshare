@@ -21,12 +21,16 @@ def create_app(config_object=None):
 
     from .routes.auth import bp as auth_bp
     from .routes.health import bp as health_bp
+    from .routes.households import bp as households_bp
     from .routes.main import bp as main_bp
+    from .routes.profile import bp as profile_bp
     from .seed import seed_command, seed_database
 
     app.register_blueprint(health_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(households_bp)
+    app.register_blueprint(profile_bp)
     app.cli.add_command(seed_command)
 
     with app.app_context():
