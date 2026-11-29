@@ -24,6 +24,7 @@ def create_app(config_object=None):
     from .routes.households import bp as households_bp
     from .routes.main import bp as main_bp
     from .routes.profile import bp as profile_bp
+    from .routes.recipes import bp as recipes_bp
     from .seed import seed_command, seed_database
 
     app.register_blueprint(health_bp)
@@ -31,6 +32,7 @@ def create_app(config_object=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(households_bp)
     app.register_blueprint(profile_bp)
+    app.register_blueprint(recipes_bp)
     app.cli.add_command(seed_command)
 
     with app.app_context():
