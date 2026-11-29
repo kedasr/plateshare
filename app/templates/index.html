@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if current_user.is_authenticated %}
+    <h1>Hi, {{ current_user.name }}</h1>
+    <p>You're signed in. Household setup is coming next.</p>
+  {% else %}
+    <h1>Plan meals together</h1>
+    <p>PlateShare helps roommates and families plan meals around everyone's dietary needs and shop from one combined list.</p>
+    <p><a class="button" href="{{ url_for('auth.register') }}">Create an account</a></p>
+  {% endif %}
+{% endblock %}

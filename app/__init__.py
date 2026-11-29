@@ -1,6 +1,7 @@
 from flask import Flask
 
 from .config import Config
+from .extensions import db, login_manager
 
 
 def create_app(config_object=None):
@@ -8,8 +9,30 @@ def create_app(config_object=None):
     app = Flask(__name__)
     app.config.from_object(config_object or Config)
 
+    db.init_app(app)
+    login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+
+    from .models import User
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(User, int(user_id))
+
+    from .routes.auth import bp as auth_bp
     from .routes.health import bp as health_bp
+    from .routes.main import bp as main_bp
+    from .seed import seed_command, seed_database
 
     app.register_blueprint(health_bp)
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+    app.cli.add_command(seed_command)
+
+    with app.app_context():
+        # Creates any missing tables. It does not change tables that already exist.
+        db.create_all()
+        if app.config.get("AUTO_SEED"):
+            seed_database()
 
     return app
