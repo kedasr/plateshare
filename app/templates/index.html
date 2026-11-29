@@ -4,7 +4,10 @@
     <h1>Hi, {{ current_user.name }}</h1>
     {% if current_user.household %}
       <p>Your household: <strong>{{ current_user.household.name }}</strong></p>
-      <p><a class="button" href="{{ url_for('households.show') }}">View household</a></p>
+      <p>
+        <a class="button" href="{{ url_for('recipes.index') }}">Recipes</a>
+        <a class="button secondary" href="{{ url_for('households.show') }}">View household</a>
+      </p>
     {% else %}
       <p>You are not in a household yet.</p>
       <p>

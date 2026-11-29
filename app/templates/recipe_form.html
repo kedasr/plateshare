@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - PlateShare{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <form method="post" action="{{ action }}" class="card">
+    <label for="name">Recipe name</label>
+    <input id="name" name="name" type="text" maxlength="150" value="{{ form.name }}" required>
+
+    <label for="servings">Servings</label>
+    <input id="servings" name="servings" type="number" min="1" max="100" value="{{ form.servings }}" required>
+
+    <label>Ingredients</label>
+    <p class="muted">Use plain names like chicken, rice or peanut butter. Amounts can be 2, 0.5 or 1/2.</p>
+    <div id="ingredient-rows">
+      {% for row in rows %}
+        <div class="ingredient-row">
+          <input name="ingredient_quantity" type="text" placeholder="Qty" value="{{ row.quantity }}" aria-label="Quantity">
+          <select name="ingredient_unit" aria-label="Unit">
+            {% for u in units %}
+              <option value="{{ u }}" {% if u == row.unit %}selected{% endif %}>{{ u or "(none)" }}</option>
+            {% endfor %}
+          </select>
+          <input name="ingredient_name" type="text" list="ingredient-names" placeholder="Ingredient" value="{{ row.name }}" aria-label="Ingredient name">
+        </div>
+      {% endfor %}
+    </div>
+    <datalist id="ingredient-names">
+      {% for n in ingredient_names %}<option value="{{ n }}">{% endfor %}
+    </datalist>
+    <button type="button" id="add-row" class="button secondary">Add another ingredient</button>
+
+    <label for="instructions">Instructions (optional)</label>
+    <textarea id="instructions" name="instructions" rows="6">{{ form.instructions }}</textarea>
+
+    <button type="submit" class="button">{{ submit_label }}</button>
+  </form>
+
+  <script>
+    document.getElementById("add-row").addEventListener("click", function () {
+      var rows = document.getElementById("ingredient-rows");
+      var clone = rows.lastElementChild.cloneNode(true);
+      clone.querySelectorAll("input").forEach(function (input) { input.value = ""; });
+      clone.querySelector("select").selectedIndex = 0;
+      rows.appendChild(clone);
+    });
+  </script>
+{% endblock %}

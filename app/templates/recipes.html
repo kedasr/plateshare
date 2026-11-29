@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Recipes - PlateShare{% endblock %}
+{% block content %}
+  <h1>Recipes</h1>
+  <p class="muted">Shared with everyone in {{ current_user.household.name }}.</p>
+  <p><a class="button" href="{{ url_for('recipes.new') }}">Add a recipe</a></p>
+
+  {% if recipes %}
+    <ul class="members">
+      {% for recipe in recipes %}
+        <li>
+          <a href="{{ url_for('recipes.detail', recipe_id=recipe.id) }}"><strong>{{ recipe.name }}</strong></a>
+          <span class="muted">{{ recipe.servings }} servings, {{ recipe.ingredient_links|length }} ingredients</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No recipes yet. Add your first one to start planning meals.</p>
+  {% endif %}
+{% endblock %}

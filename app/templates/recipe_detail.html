@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.name }} - PlateShare{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('recipes.index') }}">&larr; All recipes</a></p>
+  <h1>{{ recipe.name }}</h1>
+  <p class="muted">{{ recipe.servings }} servings</p>
+
+  <h2>Ingredients</h2>
+  <ul class="plain">
+    {% for link in ingredients %}
+      <li>{{ link.quantity|quantity }}{% if link.unit %} {{ link.unit }}{% endif %} {{ link.ingredient.name }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if recipe.instructions %}
+    <h2>Instructions</h2>
+    <p class="preserve">{{ recipe.instructions }}</p>
+  {% endif %}
+
+  <div class="actions">
+    <a class="button" href="{{ url_for('recipes.edit', recipe_id=recipe.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('recipes.delete', recipe_id=recipe.id) }}" class="inline"
+          onsubmit="return confirm('Delete this recipe?');">
+      <button type="submit" class="button danger">Delete</button>
+    </form>
+  </div>
+{% endblock %}
