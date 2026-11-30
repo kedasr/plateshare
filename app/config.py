@@ -3,9 +3,12 @@ import os
 
 def _database_url():
     url = os.environ.get("DATABASE_URL", "sqlite:///plateshare.db")
-    # Some hosts hand out postgres:// URLs, but SQLAlchemy expects postgresql://
-    if url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql://", 1)
+    # Render hands out postgres:// or postgresql:// URLs. Newer SQLAlchemy picks the
+    # psycopg (version 3) driver for those, but this project installs psycopg2, so
+    # name the driver explicitly.
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 
