@@ -2,7 +2,8 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from flask_login import current_user
 
 from ..extensions import db
-from ..models import Ingredient, Recipe, RecipeIngredient
+from ..models import Ingredient, MealPlanEntry, Recipe, RecipeIngredient
+from ..services.conflicts import find_conflicts
 from ..units import UNITS, format_quantity, parse_quantity
 from .helpers import household_required
 
@@ -185,8 +186,12 @@ def new():
 @household_required
 def detail(recipe_id):
     recipe = _get_recipe_or_404(recipe_id)
+    conflicts = find_conflicts(recipe, current_user.household.users)
     return render_template(
-        "recipe_detail.html", recipe=recipe, ingredients=_sorted_links(recipe)
+        "recipe_detail.html",
+        recipe=recipe,
+        ingredients=_sorted_links(recipe),
+        conflicts=conflicts,
     )
 
 
@@ -232,7 +237,19 @@ def edit(recipe_id):
 @household_required
 def delete(recipe_id):
     recipe = _get_recipe_or_404(recipe_id)
+
+    # Planned meals that use this recipe would be left pointing at nothing
+    planned = db.session.scalar(
+        db.select(db.func.count())
+        .select_from(MealPlanEntry)
+        .where(MealPlanEntry.recipe_id == recipe.id)
+    )
+    db.session.execute(db.delete(MealPlanEntry).where(MealPlanEntry.recipe_id == recipe.id))
     db.session.delete(recipe)
     db.session.commit()
-    flash("Recipe deleted.", "success")
+
+    message = "Recipe deleted."
+    if planned:
+        message += " " + str(planned) + " planned meal(s) using it were removed from the meal plan."
+    flash(message, "success")
     return redirect(url_for("recipes.index"))
