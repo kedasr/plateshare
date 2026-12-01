@@ -9,6 +9,9 @@ class TestConfig:
     SECRET_KEY = "test"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     AUTO_SEED = False
+    # Most tests post forms directly, so CSRF checks are off here.
+    # tests/test_csrf.py turns them on to prove they work.
+    WTF_CSRF_ENABLED = False
 
 
 @pytest.fixture
