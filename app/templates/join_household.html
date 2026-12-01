@@ -3,6 +3,7 @@
 {% block content %}
   <h1>Join a household</h1>
   <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="invite_code">Invite code</label>
     <input id="invite_code" name="invite_code" type="text" maxlength="12" autocomplete="off" required>
     <button type="submit" class="button">Join household</button>

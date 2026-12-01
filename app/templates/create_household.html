@@ -3,6 +3,7 @@
 {% block content %}
   <h1>Create a household</h1>
   <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="name">Household name</label>
     <input id="name" name="name" type="text" maxlength="100" value="{{ name|default('') }}" placeholder="Apartment 4B" required>
     <button type="submit" class="button">Create household</button>

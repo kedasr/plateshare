@@ -3,6 +3,7 @@
 {% block content %}
   <h1>{{ title }}</h1>
   <form method="post" action="{{ action }}" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="name">Recipe name</label>
     <input id="name" name="name" type="text" maxlength="150" value="{{ form.name }}" required>
 

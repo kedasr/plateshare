@@ -14,9 +14,11 @@
         <a href="{{ url_for('households.show') }}">Household</a>
         <a href="{{ url_for('recipes.index') }}">Recipes</a>
         <a href="{{ url_for('mealplan.show') }}">Meal plan</a>
+        <a href="{{ url_for('shopping.show') }}">Shopping</a>
         <a href="{{ url_for('profile.restrictions') }}">My diet</a>
         <span class="who">{{ current_user.name }}</span>
         <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button type="submit" class="link-button">Log out</button>
         </form>
       {% else %}

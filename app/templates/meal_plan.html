@@ -10,8 +10,11 @@
     <a href="{{ url_for('mealplan.show') }}" class="muted">This week</a>
   </div>
 
+  <p><a href="{{ url_for('shopping.show', week=week_start.isoformat()) }}">View the shopping list for this week</a></p>
+
   {% if recipes %}
     <form method="post" action="{{ url_for('mealplan.add') }}" class="card">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label for="recipe_id">Add a meal</label>
       <select id="recipe_id" name="recipe_id" required>
         {% for recipe in recipes %}
@@ -45,6 +48,7 @@
                   <a href="{{ url_for('recipes.detail', recipe_id=item.entry.recipe_id) }}">{{ item.entry.recipe.name }}</a>
                 </span>
                 <form method="post" action="{{ url_for('mealplan.delete', entry_id=item.entry.id) }}" class="inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <button type="submit" class="link-button dark">Remove</button>
                 </form>
               </div>

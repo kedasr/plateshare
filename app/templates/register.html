@@ -3,6 +3,7 @@
 {% block content %}
   <h1>Create your account</h1>
   <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="name">Name</label>
     <input id="name" name="name" type="text" value="{{ name|default('') }}" required>
 
