@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Shopping list - PlateShare{% endblock %}
+{% block content %}
+  {% macro item_row(item) %}
+    <li class="shop-item{% if item.is_checked %} done{% endif %}">
+      <form method="post" action="{{ url_for('shopping.toggle', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="checkbox-row">
+          <input type="checkbox" {% if item.is_checked %}checked{% endif %} onchange="this.form.submit()">
+          <span>{{ item.quantity|quantity }}{% if item.unit %} {{ item.unit }}{% endif %} {{ item.ingredient.name }}</span>
+        </label>
+        <noscript><button type="submit" class="button secondary">Update</button></noscript>
+      </form>
+    </li>
+  {% endmacro %}
+
+  <h1>Shopping list</h1>
+
+  <div class="week-nav">
+    <a href="{{ url_for('shopping.show', week=previous_week) }}">&larr; Previous</a>
+    <strong>{{ week_start.strftime('%b') }} {{ week_start.day }} to {{ week_end.strftime('%b') }} {{ week_end.day }}</strong>
+    <a href="{{ url_for('shopping.show', week=next_week) }}">Next &rarr;</a>
+    <a href="{{ url_for('shopping.show') }}" class="muted">This week</a>
+  </div>
+
+  {% if planned_count %}
+    <p class="muted">Built from the {{ planned_count }} meal{% if planned_count != 1 %}s{% endif %} planned this week. It updates when you change the meal plan.</p>
+
+    <h2>To buy ({{ to_buy|length }})</h2>
+    {% if to_buy %}
+      <ul class="plain-list">
+        {% for item in to_buy %}{{ item_row(item) }}{% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Everything is checked off.</p>
+    {% endif %}
+
+    {% if in_cart %}
+      <h2>In the cart ({{ in_cart|length }})</h2>
+      <ul class="plain-list">
+        {% for item in in_cart %}{{ item_row(item) }}{% endfor %}
+      </ul>
+    {% endif %}
+  {% else %}
+    <p>No meals are planned this week, so there is nothing to buy yet.
+      <a href="{{ url_for('mealplan.show', week=week_start.isoformat()) }}">Plan some meals</a>.</p>
+  {% endif %}
+{% endblock %}
