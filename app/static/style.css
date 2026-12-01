@@ -76,3 +76,19 @@ textarea { resize: vertical; }
 ul.plain { padding-left: 1.2rem; }
 .preserve { white-space: pre-wrap; }
 .actions { display: flex; gap: 0.6rem; align-items: center; margin-top: 1.5rem; }
+.week-nav {
+  display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.day { margin-bottom: 1.25rem; }
+.day h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.plain-list { list-style: none; padding: 0; margin: 0; }
+.entry {
+  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  padding: 0.6rem 0.8rem; margin-bottom: 0.4rem;
+}
+.entry-main { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.link-button.dark { color: #8a1f17; }
+.warnings {
+  list-style: none; margin: 0.5rem 0 0; padding: 0.5rem 0.7rem;
+  background: #fdecea; color: #8a1f17; border-radius: 6px; font-size: 0.9rem;
+}

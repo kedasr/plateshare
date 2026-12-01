@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Meal plan - PlateShare{% endblock %}
+{% block content %}
+  <h1>Meal plan</h1>
+
+  <div class="week-nav">
+    <a href="{{ url_for('mealplan.show', week=previous_week) }}">&larr; Previous</a>
+    <strong>{{ week_start.strftime('%b') }} {{ week_start.day }} to {{ week_end.strftime('%b') }} {{ week_end.day }}</strong>
+    <a href="{{ url_for('mealplan.show', week=next_week) }}">Next &rarr;</a>
+    <a href="{{ url_for('mealplan.show') }}" class="muted">This week</a>
+  </div>
+
+  {% if recipes %}
+    <form method="post" action="{{ url_for('mealplan.add') }}" class="card">
+      <label for="recipe_id">Add a meal</label>
+      <select id="recipe_id" name="recipe_id" required>
+        {% for recipe in recipes %}
+          <option value="{{ recipe.id }}">{{ recipe.name }}</option>
+        {% endfor %}
+      </select>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" value="{{ default_date }}" required>
+      <label for="meal_type">Meal</label>
+      <select id="meal_type" name="meal_type">
+        {% for meal_type in meal_types %}
+          <option value="{{ meal_type }}" {% if meal_type == 'dinner' %}selected{% endif %}>{{ meal_type|capitalize }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="button">Add to plan</button>
+    </form>
+  {% else %}
+    <p>You need a recipe before you can plan a meal. <a href="{{ url_for('recipes.new') }}">Add one</a>.</p>
+  {% endif %}
+
+  {% for day in days %}
+    <section class="day">
+      <h2>{{ day.date.strftime('%A') }} <span class="muted">{{ day.date.month }}/{{ day.date.day }}</span></h2>
+      {% if day['items'] %}
+        <ul class="plain-list">
+          {% for item in day['items'] %}
+            <li class="entry">
+              <div class="entry-main">
+                <span>
+                  <span class="tag">{{ item.entry.meal_type|capitalize }}</span>
+                  <a href="{{ url_for('recipes.detail', recipe_id=item.entry.recipe_id) }}">{{ item.entry.recipe.name }}</a>
+                </span>
+                <form method="post" action="{{ url_for('mealplan.delete', entry_id=item.entry.id) }}" class="inline">
+                  <button type="submit" class="link-button dark">Remove</button>
+                </form>
+              </div>
+              {% if item.conflicts %}
+                <ul class="warnings">
+                  {% for c in item.conflicts %}
+                    <li><strong>{{ c.member }}</strong> ({{ c.restriction }}): contains {{ c.ingredients|join(', ') }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">Nothing planned.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

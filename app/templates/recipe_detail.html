@@ -12,6 +12,17 @@
     {% endfor %}
   </ul>
 
+  <h2>Dietary check</h2>
+  {% if conflicts %}
+    <ul class="warnings">
+      {% for c in conflicts %}
+        <li><strong>{{ c.member }}</strong> ({{ c.restriction }}): contains {{ c.ingredients|join(', ') }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No conflicts with your household's dietary needs.</p>
+  {% endif %}
+
   {% if recipe.instructions %}
     <h2>Instructions</h2>
     <p class="preserve">{{ recipe.instructions }}</p>
